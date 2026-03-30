@@ -1,0 +1,77 @@
+.option-container {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  gap: 8px; /* Based on Figma's internal Radio itemSpacing */
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.option-default {
+  background-color: #ffffff;
+  border: 1px solid #e5e8e8; /* Default border color */
+}
+
+.option-default:hover {
+  background-color: #f9fafa;
+}
+
+.option-selected {
+  background-color: #eff8ff; /* Selected background color */
+  border: 1px solid #0096ed; /* Selected border color */
+}
+
+.option-radio-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0; /* Aligned top with text */
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.option-default .option-radio-indicator {
+  border: 1.5px solid #e3e7e8;
+  background-color: transparent;
+}
+
+.option-selected .option-radio-indicator {
+  border: 1.5px solid #0096ed;
+  background-color: transparent;
+}
+
+.option-radio-inner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #0096ed;
+}
+
+.option-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* gap between label and description */
+  flex: 1;
+}
+
+.option-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #363f44;
+}
+
+.option-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #5e6a6e; /* Evaluated from rgba(94, 106, 110, 1) or #5e6a6e approx */
+}

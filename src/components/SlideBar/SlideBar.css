@@ -1,0 +1,100 @@
+.slidebar-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%; /* Or fixed 301px as in Figma variant */
+  max-width: 301px; 
+}
+
+.slidebar-input-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 20px; /* Thumb is 20px, so wrapper needs to be at least 20px */
+}
+
+.slidebar-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  outline: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Track Styling */
+.slidebar-input::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(
+    to right,
+    #0096ed var(--progress, 0%),
+    #e5e8e8 var(--progress, 0%)
+  );
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.slidebar-input::-moz-range-track {
+  width: 100%;
+  height: 8px;
+  background: #e5e8e8;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.slidebar-input::-moz-range-progress {
+  background-color: #0096ed;
+  height: 8px;
+  border-radius: 9999px;
+}
+
+/* Thumb Styling */
+.slidebar-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border: 2px solid #0096ed;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -6px; /* Offset to center thumb on the 8px track: (8 - 20) / 2 = -6  */
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1); /* Subtle shadow for better visual separation */
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.slidebar-input::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.slidebar-input::-moz-range-thumb {
+  width: 16px; /* Account for 2px border inside 20px */
+  height: 16px;
+  background-color: #ffffff;
+  border: 2px solid #0096ed;
+  border-radius: 50%;
+  cursor: pointer;
+  box-sizing: content-box;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.slidebar-input::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* Label Styling */
+.slidebar-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #363f44;
+  min-width: 9px; /* Reserve space for the number */
+  text-align: right;
+}

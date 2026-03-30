@@ -1,0 +1,167 @@
+.select-container {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #E3E7E8;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.select-container.select-hover,
+.select-container:hover {
+  background: #F7F8F8;
+}
+
+.select-container.select-selected {
+  background: #F7F8F8;
+  border-color: #E3E7E8;
+}
+
+.select-container:focus-visible {
+  box-shadow: 0 0 0 2px #0096ED;
+}
+
+.select-header {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.select-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4.8px;
+  border: 1.2px solid #CDD2D4;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.select-checkbox-checked {
+  border-color: #4A5154;
+  background: #4A5154;
+}
+
+.select-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.select-label {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 400;
+  color: #363F44;
+  line-height: 20px;
+}
+
+.select-label-bold {
+  font-weight: 700;
+}
+
+.select-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #363F44;
+  line-height: 16px;
+}
+
+.select-input-container {
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid #E3E7E8;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  margin-top: 8px;
+  box-sizing: border-box;
+  box-shadow: 0px 0px 3px rgba(0, 150, 237, 0.24);
+}
+
+.select-input-tags {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-right: 8px;
+}
+
+.select-input-tags::-webkit-scrollbar {
+  display: none;
+}
+
+.select-badge {
+  height: 24px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #E5E8E8;
+  color: #363F44;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.select-tag {
+  height: 24px;
+  padding: 4px 6px 4px 8px;
+  border-radius: 6px;
+  background: #F7F9FC;
+  color: #363F44;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  column-gap: 4px;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.select-tag-remove {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  color: #8D99A0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.select-tag-remove:hover {
+  background: #E3E7E8;
+  color: #363F44;
+}
+
+.select-input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #363F44;
+}
