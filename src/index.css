@@ -1,5 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
   --font-family: 'Inter', sans-serif;
   --color-primary: #0085FF;
@@ -37,9 +44,18 @@ body {
   background-color: var(--color-background);
   color: var(--color-text-main);
   display: flex;
-  height: 100vh;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
   overflow: hidden;
   font-size: 14px;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
 }
 
 /* Sidebar */
@@ -789,14 +805,372 @@ body {
   background-color: var(--color-background);
 }
 
-/* ====== Step 1: Upload Artwork ====== */
+/* ====== New Campaign Flow & Stepper ====== */
+.step-header {
+  height: 64px;
+  background: #fff;
+  border-bottom: 1px solid #E0E4EA;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 100;
+  position: sticky;
+  top: 0;
+}
 
-.step1-body {
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.back-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #E0E4EA;
+  background: #fff;
+  cursor: pointer;
+  color: #5C6A7B;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  background: #F4F6F8;
+  color: #1A1C1E;
+}
+
+.campaign-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #1A1C1E;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #8C98A4;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+
+.step-item.active {
+  background: #E8F5FF;
+  color: #0085FF;
+}
+
+.step-item.completed {
+  color: #1A1C1E;
+}
+
+.step-number {
+  font-weight: 700;
+}
+
+.step-divider {
+  width: 24px;
+  height: 1px;
+  background: #E0E4EA;
+}
+
+.header-right {
+  display: flex;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.btn-disabled {
+  background: #CFD8DC;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+/* ====== Split Screen Layout ====== */
+.step-content-split {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 64px);
+}
+
+.split-left {
+  flex: 1;
+  background: #fff;
+  padding: 64px 80px;
+  overflow-y: auto;
+}
+
+.split-right {
+  flex: 1;
+  background: linear-gradient(135deg, #F0F4FF 0%, #FAEFF6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.upload-section {
+  max-width: 520px;
+}
+
+.step-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1A1C1E;
+  margin-bottom: 16px;
+}
+
+.step-description {
+  font-size: 16px;
+  color: #5C6A7B;
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.upload-box-large {
+  width: 100%;
+  aspect-ratio: 16/10;
+  border: 2px dashed #D1D5DB;
+  border-radius: 16px;
+  background: #F9FAFB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  margin-bottom: 24px;
+}
+
+.upload-box-large:hover {
+  border-color: #0085FF;
+  background: #F0F7FF;
+}
+
+.upload-placeholder-content {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  align-items: center;
+  text-align: center;
+}
+
+.upload-hint {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #8C98A4;
+}
+
+.upload-info {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #5C6A7B;
+}
+
+/* Artwork Preview View */
+.artwork-preview-box {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.artwork-card {
+  width: 200px;
+  height: 200px;
+  border-radius: 12px;
+  border: 1px solid #E0E4EA;
+  padding: 12px;
+  position: relative;
+  background: #fff;
+}
+
+.artwork-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FEE2E2;
+  color: #EF4444;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.2s;
+}
+
+.remove-btn:hover {
+  background: #EF4444;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.personalization-btn {
+  width: fit-content;
+  padding: 0 24px;
+  height: 48px;
+  background: linear-gradient(90deg, #818CF8 0%, #3B82F6 100%);
+  border: none;
+}
+
+/* ====== Live Preview Mockup ====== */
+.preview-container {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: center;
+}
+
+.mockup-window {
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0,0,0,0.02);
   overflow: hidden;
-  background-color: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.mockup-header {
+  height: 32px;
+  background: #F9FAFB;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.mockup-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.mockup-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E5E7EB;
+}
+
+.mockup-body {
+  min-height: 480px;
+  display: flex;
+  padding: 48px;
+}
+
+.mockup-empty-state {
+  display: flex;
+  gap: 32px;
+  width: 100%;
+}
+
+.mockup-img-placeholder {
+  flex: 3;
+  background: #F4F6F8;
+  border-radius: 8px;
+}
+
+.mockup-content-skeleton {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.skeleton-line {
+  height: 20px;
+  background: #F4F6F8;
+  border-radius: 4px;
+}
+
+.skeleton-long {
+  width: 100%;
+}
+
+.skeleton-extra-long {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.skeleton-medium {
+  width: 100%;
+}
+
+.skeleton-medium-light {
+  width: 50%;
+}
+
+.skeleton-row-3 {
+  display: flex;
+  gap: 12px;
+  margin-top: -4px;
+}
+
+.skeleton-row-2 {
+  display: flex;
+  gap: 12px;
+  margin-top: -4px;
+}
+
+.skeleton-box {
+  flex: 1;
+  aspect-ratio: 1;
+  background: #F4F6F8;
+  border-radius: 4px;
+}
+
+.mockup-product-view {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: radial-gradient(circle, #E5E7EB 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: 8px;
+}
+
+.product-image-preview {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
 }
 
 /* Header */
@@ -1439,3 +1813,636 @@ body {
 .onboarding-tooltip-btn:hover {
   background: #0073e6;
 }
+
+/* =====================================================
+   UPLOAD ARTWORK SCREEN  —  Figma node 6328:157086
+   Canvas: 1440 × 900 | All values from Figma tokens
+   ===================================================== */
+
+/* Root wrapper */
+.ua-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+}
+
+/* When in flow mode, override body's gray page background */
+body:has(.ua-root) {
+  background: #FFFFFF;
+}
+
+/* ── Header 48 px ── */
+.ua-header {
+  height: 48px;
+  min-height: 48px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E3E7E8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  position: relative;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.ua-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 48px;
+  flex: 1;
+}
+
+.ua-back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 48px;
+  border: none;
+  border-right: 1px solid #E3E7E8;
+  background: transparent;
+  color: #363F44;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.ua-back-btn:hover {
+  background: #F7F8F8;
+}
+
+.ua-header-divider {
+  display: none; /* replaced by border on back btn */
+}
+
+.ua-header-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: #363F44;
+  padding-left: 16px;
+}
+
+/* Stepper (center) */
+.ua-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ua-step {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 12px;
+  border-radius: 360px;
+  border: 1px solid transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #CDD2D4;
+  background: transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.ua-step--active {
+  background: #EFF8FF;
+  border-color: #0096ED;
+  font-weight: 600;
+  color: #00538D;
+}
+
+.ua-step--active .ua-step-num {
+  color: #0062AB;
+}
+
+.ua-step--done {
+  color: #363F44;
+}
+
+.ua-step-num {
+  font-weight: 600;
+}
+
+.ua-step-label {
+  font-weight: inherit;
+}
+
+.ua-step-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+  width: 30px;
+  flex-shrink: 0;
+}
+
+/* Continue button */
+.ua-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 24px;
+  flex: 1;
+  height: 48px;
+}
+
+.ua-continue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 8px 16px;
+  background: #0096ED;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ua-continue-btn:hover {
+  background: #0080CC;
+}
+
+.ua-continue-btn--disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+/* ── Body: two 50/50 panels ── */
+.ua-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 48px);
+  background: #FFFFFF;
+}
+
+/* Left panel — 720 px, white, padding 100px sides */
+.ua-panel-left {
+  width: 50%;
+  flex-shrink: 0;
+  background-color: #FFFFFF !important;
+  background: #FFFFFF !important;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 80px 100px;
+  overflow-y: auto;
+  min-height: 100%;
+  align-self: stretch;
+}
+
+.ua-content {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Title block: gap 8px */
+.ua-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ua-heading {
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px; /* 1.286em */
+  color: #363F44;
+  margin: 0;
+  /* Max width forces natural line breaks like Figma (approx 2 words per line) */
+  max-width: 280px;
+  word-break: normal;
+}
+
+.ua-subtext {
+  font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px; /* 1.5em */
+  color: #363F44;
+  margin: 0;
+}
+
+/* Upload block: column gap 24px */
+.ua-upload-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Dropzone: Figma height 400px, column center, gap 36px, dashed border */
+.ua-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  width: 100%;
+  height: 400px;
+  background: #FFFFFF;
+  border: 1px dashed #AAB4B6;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  box-sizing: border-box;
+}
+
+.ua-dropzone:hover,
+.ua-dropzone--drag {
+  border-color: #0096ED;
+  background: #F5FBFF;
+}
+
+.ua-dropzone--uploaded {
+  cursor: default;
+}
+
+.ua-dropzone-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Upload button: blue, height 40px, border-radius 10px, gap 8px */
+.ua-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 10px 16px;
+  background: #0096ED;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.ua-upload-btn:hover {
+  background: #0080CC;
+}
+
+.ua-drop-hint {
+  font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #5E6A6E;
+  text-align: center;
+}
+
+/* Artwork preview inside dropzone */
+.ua-artwork-preview {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.ua-artwork-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.ua-remove-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FEE2E2;
+  color: #EF4444;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+.ua-remove-btn:hover {
+  background: #EF4444;
+  color: #fff;
+}
+
+/* File rules: row, center, gap 28px */
+.ua-rules {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.ua-rule-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #000000;
+}
+
+/* ── Right panel — Illus (Figma: layout_M3XRJT) ── */
+.ua-panel-right {
+  /* Figma: width=720px(fill), height=fill, column, justifyContent=center, gap:10, padding:10 80 */
+  width: 50%;
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 80px;
+  overflow: hidden;
+  /* Soft base color so blobs composite correctly (Figma has no explicit fill but blobs create visual) */
+  background: #F0EEFF;
+  align-self: stretch;
+}
+
+/* Blurred color blobs — absolute positions exact from Figma locationRelativeToParent */
+.ua-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ellipse 1131 — blue: x=-9.34, y=-12, w=418, h=309, blur=500px */
+.ua-blob--blue {
+  width: 417.96px;
+  height: 309px;
+  background: #B3D4FF;
+  left: -9.34px;
+  top: -12px;
+  filter: blur(500px);
+}
+
+/* Ellipse 1132 — purple: x=216.3, y=443, w=482, h=407, blur=500px */
+.ua-blob--purple {
+  width: 482.41px;
+  height: 407px;
+  background: #E4CCFF;
+  left: 216.3px;
+  top: 443px;
+  filter: blur(500px);
+}
+
+/* Ellipse 1135 — sky: x=-139.43, y=768.52, w=219, h=199, blur=200px */
+.ua-blob--sky {
+  width: 219.43px;
+  height: 198.71px;
+  background: #D0E3FD;
+  left: -139.43px;
+  top: 768.52px;
+  filter: blur(200px);
+}
+
+/* Ellipse 1136 — lavender: x=572.57, y=-107.61, w=341, h=234, blur=500px */
+.ua-blob--lavender {
+  width: 340.84px;
+  height: 234.18px;
+  background: #F6EEFF;
+  left: 572.57px;
+  top: -107.61px;
+  filter: blur(500px);
+}
+
+/* Ellipse 1137 — violet: x=-158.07, y=323.57, w=321, h=217, blur=400px */
+.ua-blob--violet {
+  width: 320.72px;
+  height: 217.43px;
+  background: #E9D5FF;
+  left: -158.07px;
+  top: 323.57px;
+  filter: blur(400px);
+}
+
+/* Monitor (Figma: layout_RJKEEC — 755×482 fixed, column) */
+.ua-monitor {
+  position: relative;
+  z-index: 1;
+  /* Figma: width=755px, height=482px, fixed sizing */
+  width: 755px;
+  height: 482px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  /* Stroke: 6px white, opacity 6% */
+  border: 6px solid rgba(255, 255, 255, 0.06);
+  /* Figma effect_TXKLJY: 0px 0px 24px 0.1px rgba(0,0,0,0.04) */
+  box-shadow: 0px 0px 24px 0.1px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+/* Browser bar */
+.ua-monitor-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  background: #F7F8F8;
+  border-radius: 16px 16px 0 0;
+  flex-shrink: 0;
+}
+
+.ua-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #E5E8E8;
+}
+
+/* Monitor body */
+.ua-monitor-body {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 0 0 16px 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Product Detail (Figma: layout_3Y62FM — column, alignItems:center, padding:60px, fill×hug) */
+.ua-product-skeleton,
+.ua-product-live {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  /* Figma layout_55RB4Y: row, justifyContent:center, gap:48px */
+  gap: 48px;
+  padding: 60px;
+  width: 100%;
+}
+
+/* Product image (Figma: layout_4XDOR9 — 260×260, row, alignItems:center) */
+.ua-product-img-placeholder {
+  width: 260px;
+  height: 260px;
+  min-width: 260px;
+  background: #F7F8F8;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+/* Live image in monitor */
+.ua-product-img-live {
+  width: 260px;
+  height: 260px;
+  min-width: 260px;
+  background: #F7F8F8;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ua-product-img-live img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: ua-float 3s ease-in-out infinite;
+}
+
+@keyframes ua-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Skeleton column — layout_GKASWE: column, gap:16px, fill×hug */
+.ua-skeleton-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Option group — layout_4TPPPT: column, gap:8px, fill×hug */
+.ua-sk-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+}
+
+/* Options row — layout_OSXYW0: row, alignItems:center, gap:6 */
+.ua-sk-options-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Skeleton base */
+.ua-sk {
+  border-radius: 4px;
+  background: #F7F8F8;
+}
+
+/* Title bar — layout_DO4Q53: fill×fixed, height from Figma ~14px */
+.ua-sk--title-bar {
+  height: 14px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+/* Option chip — layout_CSWU2N: 48×48px fixed */
+.ua-sk--box {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+/* Input field skeleton — layout_3PNGEK: fill×36px */
+.ua-sk--input {
+  height: 36px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+/* Blur overlay frame — to fade/blur skeleton options at the bottom
+   Position: x=308, y=204 relative to product detail container
+   Extends from y=204 all the way to the bottom of the container
+   Effect: strong gradient white + backdrop-blur to fully obscure bottom options */
+.ua-monitor-gradient {
+  position: absolute;
+  left: 308px;
+  top: 204px;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 40%, rgba(255, 255, 255, 1) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Placeholder steps 2-4 ── */
+.ua-placeholder-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px;
+  text-align: center;
+  color: #363F44;
+}
+
+.ua-placeholder-step h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.ua-placeholder-step p {
+  font-size: 16px;
+  color: #5E6A6E;
+}
+
